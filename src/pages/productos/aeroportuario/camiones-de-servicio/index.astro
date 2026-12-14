@@ -4,7 +4,7 @@ import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import TitleBreadcrumb from '@/components/TitleBreadcrumb.astro';
 import { getCategoryBySlug, getProductsByCategory } from '@/lib/wordpress';
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const categorySlug = 'camiones-de-servicio';
 const category = await getCategoryBySlug(categorySlug);

@@ -1,6 +1,6 @@
 ---
 import type { WPProduct } from '@/lib/wordpress';
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 interface Props {
   product: WPProduct;

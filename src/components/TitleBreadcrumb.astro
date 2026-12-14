@@ -5,7 +5,7 @@ export interface Props {
   backgroundImage?: string;
 }
 
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { title, subtitle, backgroundImage = base + "/images/title-bg-img.jpg" } = Astro.props;
 ---
 

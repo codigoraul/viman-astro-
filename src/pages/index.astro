@@ -5,7 +5,7 @@ import Footer from '@/components/Footer.astro';
 import ProductCard from '@/components/ProductCard.astro';
 import HeroSlider from '@/components/HeroSlider.astro';
 import { getProducts, getCategories, type WPProduct, type WPCategory } from '@/lib/wordpress';
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 let products: WPProduct[] = [];
 let categories: WPCategory[] = [];
