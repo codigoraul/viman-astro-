@@ -13,7 +13,7 @@ const { title, subtitle, backgroundImage = base + "/images/slider/slider-2.webp"
 
 <!-- Banner de cabecera: foto clara + degradado lateral azul (como la portada). -->
 <section class="page-banner">
-  <img src={backgroundImage} alt="" class="page-banner-img" width="1800" height="891" fetchpriority="high" style={imagePosition ? `object-position: ${imagePosition};` : undefined} />
+  <img src={backgroundImage} srcset={backgroundImage.endsWith(".webp") && backgroundImage.includes("/slider/") ? `${backgroundImage.replace(/\.webp$/, "-1200.webp")} 1200w, ${backgroundImage} 1800w` : undefined} sizes="100vw" alt="" class="page-banner-img" width="1800" height="891" fetchpriority="high" style={imagePosition ? `object-position: ${imagePosition};` : undefined} />
   <div class="page-banner-overlay"></div>
   <div class="container mx-auto px-4 relative z-10">
     <h1 class="page-banner-title">{title}</h1>

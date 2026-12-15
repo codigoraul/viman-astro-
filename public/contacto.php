@@ -129,6 +129,13 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
   exit;
 }
 
+// Aceptación de la política de privacidad (Ley 21.719)
+if (empty($_POST['acepto_privacidad'])) {
+  header('Content-Type: application/json');
+  echo json_encode(['success' => false, 'message' => 'Debes aceptar la política de privacidad para enviar el mensaje.']);
+  exit;
+}
+
 $subject = 'Nueva consulta desde viman.cl';
 
 // Funciones de sanitización

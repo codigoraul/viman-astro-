@@ -43,12 +43,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <nav class="container mx-auto px-4 py-6">
       <div class="flex items-center justify-between">
         <a href={base + "/"} class="logo">
-          <img
+          <img width="270" height="58"
             src={base + "/images/logo-viman.png"}
             alt="VIMAN"
             class="logo-img logo-color"
           />
-          <img
+          <img width="240" height="50"
             src={base + "/images/logo-viman-blanco.png"}
             alt="VIMAN"
             class="logo-img logo-white"
@@ -257,7 +257,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   }
 
   .nav-link:hover {
-    color: #FB9500;
+    color: var(--viman-secondary-strong, #a85200);
   }
 
   .nav-link:hover::after {
@@ -304,7 +304,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   }
 
   .header-wrapper.scrolled .nav-link:hover {
-    color: #FB9500;
+    color: var(--viman-secondary-strong, #a85200);
   }
 
   .header-wrapper.scrolled .mobile-menu-btn {
@@ -366,10 +366,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     font-weight: 600;
   }
   .dropdown-trigger:hover {
-    color: #FB9500;
+    color: var(--viman-secondary-strong, #a85200);
   }
   .dropdown-arrow {
-    font-size: 0.7rem;
+    font-size: 0.875rem;
     color: inherit;
   }
   .dropdown-items {
@@ -388,7 +388,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     white-space: nowrap;
   }
   .dropdown-item:hover {
-    color: #FB9500;
+    color: var(--viman-secondary-strong, #a85200);
   }
   .dropdown-section:hover .dropdown-items {
     display: block;

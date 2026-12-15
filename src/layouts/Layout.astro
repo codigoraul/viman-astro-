@@ -4,20 +4,67 @@ import '@fontsource-variable/plus-jakarta-sans';
 interface Props {
   title: string;
   description?: string;
+  /** Imagen para compartir (ruta dentro de /public). Por defecto: foto de equipos VIMAN. */
+  image?: string;
+  /** true = no indexar (404, páginas internas) */
+  noindex?: boolean;
 }
 
-const { title, description = 'Viman - Productos de calidad' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const site = Astro.site ?? new URL('https://viman.cl');
+
+const DEFAULT_DESC =
+  'VIMAN fabrica equipos industriales y aeroportuarios en Santiago: estanques, camiones de servicio, escaleras de pasajeros, maestranza y servicio técnico.';
+
+// Descripción limpia y de largo seguro (≈155 caracteres, sin cortar palabras)
+const clean = (v: string) => v.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+const limit = (v: string, max = 155) => {
+  if (v.length <= max) return v;
+  const cut = v.slice(0, max - 1);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[.,;:\s]+$/, '') + '…';
+};
+const { title, description, image = '/images/og-viman.jpg', noindex = false } = Astro.props;
+const desc = limit(clean(description || DEFAULT_DESC));
+
+// URL canónica siempre en https y con el dominio público
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), site);
+canonical.protocol = 'https:';
+const canonicalUrl = canonical.href;
+const ogImage = new URL(base + image, canonical).href;
 ---
 
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/png" href="/images/favicon.png" />
-    <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <meta name="description" content={desc} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href={base + '/images/favicon-32.png'} />
+    <link rel="icon" type="image/png" sizes="192x192" href={base + '/images/favicon-192.png'} />
+    <link rel="apple-touch-icon" sizes="180x180" href={base + '/images/apple-touch-icon.png'} />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="VIMAN" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Escalera de pasajeros fabricada por VIMAN junto a un avión en pista" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <meta name="generator" content={Astro.generator} />
   </head>
   <body>
     <slot />
@@ -38,6 +85,8 @@ const { title, description = 'Viman - Productos de calidad' } = Astro.props;
     --viman-secondary: #fb9500;
     --viman-secondary-light: #fca82e;
     --viman-secondary-dark: #c97700;
+    --viman-secondary-strong: #a85200; /* texto/botones sobre claro: contraste AA */
+    --viman-secondary-deep: #8f4400;
 
     --viman-accent-light: #e4effc;
     --viman-accent: #b0c4e8;

@@ -39,7 +39,7 @@ const sections = await Promise.all(
 );
 ---
 
-<Layout title="VIMAN - Productos Combustible">
+<Layout title="Estanques y Camiones de Combustible | VIMAN" description="Estanques de combustible, de superficie y subterráneos, y camiones tanque para el manejo seguro de combustibles. Fabricación nacional por VIMAN.">
   <Header />
 
   <main class="min-h-screen bg-white">
@@ -99,7 +99,7 @@ const sections = await Promise.all(
     .section-heading span {
       text-transform: uppercase;
       letter-spacing: 0.3em;
-      color: #FB9500;
+      color: var(--viman-secondary-strong, #a85200);
       font-weight: 600;
       font-size: 0.9rem;
     }
@@ -129,7 +129,7 @@ const sections = await Promise.all(
     .category-header span {
       text-transform: uppercase;
       letter-spacing: 0.2em;
-      font-size: 0.85rem;
+      font-size: 0.875rem;
       color: #9ca3af;
       font-weight: 600;
     }
@@ -167,7 +167,7 @@ const sections = await Promise.all(
     .empty-state__cta {
       display: inline-flex;
       margin-top: 1rem;
-      background: #FB9500;
+      background: var(--viman-secondary-strong, #a85200);
       color: #fff;
       padding: 0.8rem 1.5rem;
       border-radius: 999px;

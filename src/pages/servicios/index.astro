@@ -50,7 +50,7 @@ const secondServices = [
 ];
 ---
 
-<Layout title="VIMAN - Servicios">
+<Layout title="Servicios Industriales y Aeroportuarios | VIMAN" description="Maestranza, mantención industrial, servicio técnico, pintura e inspección de estanques de combustible (Norma PC-110 SEC) para camiones y maquinaria.">
   <Header />
   
   <main class="min-h-screen">
@@ -74,7 +74,7 @@ const secondServices = [
             {service.url ? (
               <a href={service.url} class="servicio-card__link">
                 <div class="servicio-card__image">
-                  <img src={service.image} alt={service.alt} loading="lazy" />
+                  <img width="800" height="500" src={service.image} alt={service.alt} loading="lazy" />
                 </div>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
@@ -82,7 +82,7 @@ const secondServices = [
             ) : (
               <>
                 <div class="servicio-card__image">
-                  <img src={service.image} alt={service.alt} loading="lazy" />
+                  <img width="800" height="500" src={service.image} alt={service.alt} loading="lazy" />
                 </div>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
@@ -96,7 +96,7 @@ const secondServices = [
         {secondServices.map((service) => (
           <article class="servicio-card">
             <div class="servicio-card__image">
-              <img src={service.image} alt={service.alt} loading="lazy" />
+              <img width="800" height="500" src={service.image} alt={service.alt} loading="lazy" />
             </div>
             <h3>{service.title}</h3>
             <p>{service.description}</p>
@@ -120,7 +120,7 @@ const secondServices = [
     margin-bottom: 3.5rem;
   }
   .servicios-eyebrow {
-    color: #FB9500;
+    color: var(--viman-secondary-strong, #a85200);
     font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -187,7 +187,7 @@ const secondServices = [
     margin: 1.5rem 0 0.75rem;
   }
   .servicio-card__link:hover h3 {
-    color: #FB9500;
+    color: var(--viman-secondary-strong, #a85200);
   }
   .servicio-card p {
     color: #4B5563;

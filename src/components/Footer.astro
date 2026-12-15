@@ -10,6 +10,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <img 
           src={base + "/images/logo-viman-blanco.png"} 
           alt="VIMAN" 
+          width="240" height="50"
           class="h-10 w-auto mb-4"
         />
         <p class="text-[#7a92a8] leading-relaxed">
@@ -82,14 +83,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
               <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
             </svg>
-            <span>info@viman.cl</span>
+            <a href="mailto:info@viman.cl" class="hover:text-secondary transition">info@viman.cl</a>
           </div>
         </div>
       </div>
     </div>
     
-    <div class="border-t border-white/10 mt-8 pt-8 text-center text-[#526070]">
-      <p>&copy; {currentYear} VIMAN por <a href="https://diseñopaginas.cl" target="_blank" rel="noopener noreferrer">diseñopaginas.cl</a></p>
+    <div class="border-t border-white/10 mt-8 pt-8 text-center text-[#8da0b3]">
+      <p>
+        &copy; {currentYear} VIMAN por <a href="https://diseñopaginas.cl" target="_blank" rel="noopener noreferrer">diseñopaginas.cl</a>
+        <span aria-hidden="true"> · </span>
+        <a href={base + "/politica-de-privacidad/"} class="hover:text-secondary transition">Política de privacidad</a>
+      </p>
     </div>
   </div>
 </footer>

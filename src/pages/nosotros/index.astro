@@ -6,7 +6,7 @@ import TitleBreadcrumb from '@/components/TitleBreadcrumb.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<Layout title="VIMAN - Nosotros">
+<Layout title="Nosotros | VIMAN, ingeniería industrial desde 1993" description="Empresa familiar de ingeniería industrial desde 1993. Fabricamos equipos aeroportuarios y de combustible en Cerrillos, Santiago, con calidad garantizada.">
   <Header />
   
   <main class="min-h-screen bg-white">
@@ -18,7 +18,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <section class="nosotros-wrapper">
       <div class="nosotros-hero">
         <div class="nosotros-hero__image">
-          <img src={base + "/images/nosotros/nosotros-bg.jpg"} alt="Equipo VIMAN" loading="lazy" />
+          <img width="733" height="357" src={base + "/images/nosotros/nosotros-bg.jpg"} alt="Equipo VIMAN" loading="lazy" />
         </div>
         <div class="nosotros-hero__content">
           <span class="nosotros-eyebrow">Nuestra Empresa</span>
@@ -63,7 +63,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           </p>
         </div>
         <div class="historia-image">
-          <img src={base + "/images/nosotros/nuestra-historia.jpg"} alt="Camión VIMAN abasteciendo avión" loading="lazy" />
+          <img width="768" height="513" src={base + "/images/nosotros/nuestra-historia.jpg"} alt="Camión VIMAN abasteciendo avión" loading="lazy" />
         </div>
       </div>
 
@@ -109,7 +109,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           </div>
         </div>
         <div class="enfoque-image">
-          <img src={base + "/images/nosotros/nuestro-enfoque.jpg"} alt="Equipo de ingeniería VIMAN" loading="lazy" />
+          <img width="540" height="550" src={base + "/images/nosotros/nuestro-enfoque.jpg"} alt="Equipo de ingeniería VIMAN" loading="lazy" />
         </div>
       </div>
     </section>
@@ -138,7 +138,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     object-fit: cover;
   }
   .nosotros-eyebrow {
-    color: #FB9500;
+    color: var(--viman-secondary-strong, #a85200);
     font-weight: 600;
     letter-spacing: 0.25em;
     text-transform: uppercase;

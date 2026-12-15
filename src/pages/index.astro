@@ -106,7 +106,7 @@ const services = [
 ];
 ---
 
-<Layout title="VIMAN - Fabricación de Equipos Industriales y Aeroportuarios | Estanques, Camiones y Maquinaria" description="VIMAN: Fabricación de equipos industriales de alta calidad. Estanques de combustible, camiones de servicio aeroportuario, escaleras de pasajeros y servicios de maestranza en Santiago, Chile.">
+<Layout title="VIMAN | Equipos Industriales y Aeroportuarios en Chile" description="Fabricamos estanques de combustible, camiones de servicio y escaleras de pasajeros para aeropuertos e industria. Maestranza y servicio técnico en Santiago.">
   <Header />
 
   <main class="min-h-screen">
@@ -115,7 +115,7 @@ const services = [
     <section class="bg-[#F3F4F6] py-16">
       <div class="container mx-auto px-4" style="max-width: 1240px;">
         <div class="text-center mb-12">
-          <p class="block text-secondary text-[28px] font-semibold">
+          <p class="block text-secondary-strong text-[28px] font-semibold">
             Nuestros servicios
           </p>
           <h2 class="block text-primary text-[36px] font-bold">
@@ -128,7 +128,7 @@ const services = [
             <article class="service-card group">
               <a href={service.link} class="block">
                 <div class="service-card__image-wrap">
-                  <img
+                  <img width="800" height="500"
                     src={service.image}
                     alt={service.alt ?? service.title}
                     class="service-card__image"
@@ -151,7 +151,7 @@ const services = [
             <article class="service-card group">
               <a href={service.link} class="block">
                 <div class="service-card__image-wrap">
-                  <img
+                  <img width="800" height="500"
                     src={service.image}
                     alt={service.alt ?? service.title}
                     class="service-card__image"
@@ -174,7 +174,7 @@ const services = [
     <section class="container mx-auto px-4 py-16" style="max-width: 1240px;">
 
       <div class="text-center mb-12">
-        <p class="block text-secondary text-[28px] font-semibold">
+        <p class="block text-secondary-strong text-[28px] font-semibold">
           Nuestros Productos
         </p>
         <h2 class="block text-primary text-[36px] font-bold">
@@ -193,7 +193,7 @@ const services = [
           return (
             <a href={base + "/categoria/" + cat.slug + "/"} class="prod-card">
               <div class="prod-card__img-wrap">
-                <img src={image} alt={cat.name} class="prod-card__img" loading="lazy" />
+                <img width="640" height="400" src={image} alt={cat.name} class="prod-card__img" loading="lazy" />
                 <div class="prod-card__img-overlay"></div>
               </div>
               <div class="prod-card__body">
@@ -221,7 +221,7 @@ const services = [
   <style>
     .text-primary.font-bold { font-weight: 600 !important; }
     .text-[36px] { font-size: 32px !important; }
-    .text-secondary.font-semibold { font-weight: 500 !important; }
+    .text-secondary-strong.font-semibold { font-weight: 500 !important; }
     .text-[28px] { font-size: 24px !important; }
     .text-xl.font-bold.text-primary { font-size: 1.55rem !important; }
     .text-[28px].font-bold.text-primary { font-size: 1.55rem !important; }
@@ -290,9 +290,9 @@ const services = [
 
     .service-card__link {
       display: inline-block;
-      font-size: 0.85rem;
+      font-size: 0.875rem;
       font-weight: 600;
-      color: #FB9500;
+      color: var(--viman-secondary-strong, #a85200);
       letter-spacing: 0.02em;
       transition: color 0.3s ease;
     }
@@ -362,7 +362,7 @@ const services = [
     }
 
     .prod-card__desc {
-      font-size: 0.88rem;
+      font-size: 0.875rem;
       color: #6b7280;
       line-height: 1.55;
       margin-bottom: 1rem;
@@ -374,7 +374,7 @@ const services = [
       gap: 0.4rem;
       font-size: 0.95rem;
       font-weight: 600;
-      color: #FB9500;
+      color: var(--viman-secondary-strong, #a85200);
       transition: gap 0.25s ease, color 0.25s ease;
     }
 

@@ -24,6 +24,8 @@ export default {
           DEFAULT: '#FB9500',
           light: '#FCA82E',
           dark: '#C97700',
+          strong: '#A85200', // naranjo oscuro: texto/botones sobre blanco (contraste AA)
+          deep: '#8F4400',   // hover del anterior
         },
         accent: {
           light: '#E4EFFC',

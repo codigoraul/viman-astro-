@@ -24,7 +24,7 @@ for (const product of products) {
 }
 ---
 
-<Layout title="VIMAN - Productos" description="Equipos VIMAN: apoyo terrestre, combustible y atmosféricos. Fabricación nacional para operaciones aeroportuarias e industriales.">
+<Layout title="Productos para Aeropuertos y Combustible | VIMAN" description="Equipos VIMAN de apoyo terrestre, combustible y atmosféricos, de fabricación nacional, para operaciones aeroportuarias e industriales en Chile.">
   <Header />
 
   <main class="min-h-screen bg-white">
@@ -47,7 +47,7 @@ for (const product of products) {
           return (
             <a href={base + "/categoria/" + cat.slug + "/"} class="product-card">
               <div class="product-card__image">
-                <img src={image} alt={cat.name} loading="lazy" />
+                <img width="640" height="400" src={image} alt={cat.name} loading="lazy" />
               </div>
               <div class="product-card__body">
                 <h3>{cat.name}</h3>
@@ -114,7 +114,7 @@ for (const product of products) {
     }
     .product-card__body span {
       font-weight: 600;
-      color: #FB9500;
+      color: var(--viman-secondary-strong, #a85200);
     }
   </style>
 </Layout>

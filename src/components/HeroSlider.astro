@@ -27,6 +27,10 @@ const { slides } = Astro.props;
             <div class="slide-image-wrapper">
               <img
                 src={slide.image}
+                srcset={`${slide.image.replace(/\.webp$/, '-1200.webp')} 1200w, ${slide.image} 1800w`}
+                sizes="100vw"
+                width="1800"
+                height="891"
                 alt={slide.title.replace(/\n/g, ' ')}
                 class="slide-image"
                 loading={index === 0 ? "eager" : "lazy"}
@@ -239,15 +243,15 @@ const { slides } = Astro.props;
 
   /* Botón naranja de marca (CONTÁCTANOS) */
   .slide-btn-orange {
-    background-color: var(--viman-secondary, #fb9500);
+    background-color: var(--viman-secondary-strong, #a85200);
     color: #fff;
-    border: 2px solid var(--viman-secondary, #fb9500);
+    border: 2px solid var(--viman-secondary-strong, #a85200);
     box-shadow: 0 6px 24px rgba(251, 149, 0, 0.32);
   }
 
   .slide-btn-orange:hover {
-    background-color: var(--viman-secondary-dark, #c97700);
-    border-color: var(--viman-secondary-dark, #c97700);
+    background-color: var(--viman-secondary-deep, #8f4400);
+    border-color: var(--viman-secondary-deep, #8f4400);
   }
 
   /* Variante contorno: alternativa al antiguo botón azul,
@@ -291,7 +295,7 @@ const { slides } = Astro.props;
 
     .slide-btn {
       padding: 0.85rem 2.1rem;
-      font-size: 0.8rem;
+      font-size: 0.875rem;
     }
 
     .slide-buttons {

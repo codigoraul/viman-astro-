@@ -1,6 +1,28 @@
 # Caché y compresión para viman.cl/prueba (Astro estático)
 # Se copia a dist/ en cada build y se sube con el deploy.
 
+# ── Forzar https ──────────────────────────────────────────
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# ── Página 404 propia ─────────────────────────────────────
+# Ruta absoluta desde la raíz del dominio. Si el sitio pasa de /prueba a la
+# raíz de viman.cl, cambiar a: ErrorDocument 404 /404.html
+ErrorDocument 404 /prueba/404.html
+
+# ── Cabeceras de seguridad ────────────────────────────────
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # HSTS: solo se envía sobre https. 1 año; sin includeSubDomains a propósito.
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+</IfModule>
+
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml text/plain
 </IfModule>

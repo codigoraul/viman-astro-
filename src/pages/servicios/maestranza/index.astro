@@ -6,7 +6,7 @@ import TitleBreadcrumb from '@/components/TitleBreadcrumb.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<Layout title="VIMAN - Maestranza">
+<Layout title="Maestranza Industrial en Santiago | VIMAN" description="Fabricación de estanques, estructuras metálicas y repuestos en acero. Maestranza industrial en Cerrillos, Santiago, para camiones de combustible y aljibes.">
   <Header />
   
   <main class="min-h-screen">
@@ -21,7 +21,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
         <div class="order-2 lg:order-1">
           <div class="rounded-lg overflow-hidden p-8 bg-gray-50">
-            <img 
+            <img width="800" height="599" 
               src={base + "/images/servicios/maestranza/fabricacion-de-estructura-metalica.jpg"} 
               alt="Fabricación de estructuras Metálicas" 
               class="w-full"
@@ -129,7 +129,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </div>
         <div class="order-2">
           <div class="rounded-lg overflow-hidden p-8 bg-gray-50">
-            <img 
+            <img width="568" height="446" 
               src={base + "/images/servicios/maestranza/fabricacion-y-montaje-de-estanques.png"} 
               alt="Fabricación y montaje de estanques" 
               class="w-full"
@@ -142,7 +142,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
         <div class="order-2 lg:order-1">
           <div class="rounded-lg overflow-hidden p-8 bg-gray-50">
-            <img 
+            <img width="1000" height="667" 
               src={base + "/images/servicios/maestranza/fabricacion-repuestos-piezas.jpg"} 
               alt="Fabricación de repuestos y piezas" 
               class="w-full"
@@ -202,7 +202,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </div>
         <div class="order-2">
           <div class="rounded-lg overflow-hidden p-8 bg-gray-50">
-            <img 
+            <img width="700" height="467" 
               src={base + "/images/servicios/maestranza/estructura-y-soldadura-en-acero-inoxidable.jpg"} 
               alt="Estructura y soldadura en acero inoxidable" 
               class="w-full"
@@ -215,7 +215,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
         <div class="order-2 lg:order-1">
           <div class="rounded-lg overflow-hidden p-8 bg-gray-50">
-            <img 
+            <img width="700" height="467" 
               src={base + "/images/servicios/maestranza/maquinas-en-taller.jpg"} 
               alt="Máquinas en taller Maestranza" 
               class="w-full"
@@ -293,7 +293,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <p class="text-gray-700 text-base mb-6">Contáctenos para evaluar su proyecto y entregarle una cotización personalizada.</p>
         <a 
           href={base + "/contacto/"} 
-          class="inline-block bg-secondary text-white px-8 py-4 rounded-lg font-semibold hover:bg-secondary-dark transition text-base"
+          class="inline-block bg-secondary-strong text-white px-8 py-4 rounded-lg font-semibold hover:bg-secondary-deep transition text-base"
         >
           Solicitar Cotización
         </a>
@@ -309,21 +309,21 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <div class="h-32 bg-gray-200 rounded-lg mb-6 flex items-center justify-center">
               <span class="text-gray-500">Imagen Servicio Técnico</span>
             </div>
-            <h3 class="text-xl font-bold text-primary mb-3 group-hover:text-secondary transition">Servicio Técnico</h3>
+            <h3 class="text-xl font-bold text-primary mb-3 group-hover:text-secondary-strong transition">Servicio Técnico</h3>
             <p class="text-gray-600">Mantención y reparación de equipos</p>
           </a>
           <a href={base + "/servicios/"} class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition text-center group">
             <div class="h-32 bg-gray-200 rounded-lg mb-6 flex items-center justify-center">
               <span class="text-gray-500">Imagen Mantención Industrial</span>
             </div>
-            <h3 class="text-xl font-bold text-primary mb-3 group-hover:text-secondary transition">Mantención Industrial</h3>
+            <h3 class="text-xl font-bold text-primary mb-3 group-hover:text-secondary-strong transition">Mantención Industrial</h3>
             <p class="text-gray-600">Servicios integrales de mantención</p>
           </a>
           <a href={base + "/servicios/"} class="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition text-center group">
             <div class="h-32 bg-gray-200 rounded-lg mb-6 flex items-center justify-center">
               <span class="text-gray-500">Imagen Pintura Industrial</span>
             </div>
-            <h3 class="text-xl font-bold text-primary mb-3 group-hover:text-secondary transition">Pintura Industrial</h3>
+            <h3 class="text-xl font-bold text-primary mb-3 group-hover:text-secondary-strong transition">Pintura Industrial</h3>
             <p class="text-gray-600">Protección contra corrosión</p>
           </a>
         </div>
