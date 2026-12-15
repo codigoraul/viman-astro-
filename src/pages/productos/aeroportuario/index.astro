@@ -63,8 +63,8 @@ const serviceLinks = [
 
         {airportProducts.length ? (
           <div class="product-grid">
-            {airportProducts.map((product) => (
-              <ProductCard product={product} />
+            {airportProducts.map((product, i) => (
+              <ProductCard product={product} eager={i < 4} />
             ))}
           </div>
         ) : (

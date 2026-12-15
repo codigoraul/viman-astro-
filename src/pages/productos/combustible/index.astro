@@ -57,7 +57,7 @@ const sections = await Promise.all(
         </p>
       </div>
 
-      {sections.map((section) => (
+      {sections.map((section, si) => (
         <div class="space-y-6">
           <div class="category-header">
             <div>
@@ -72,8 +72,8 @@ const sections = await Promise.all(
 
           {section.products.length ? (
             <div class="product-grid">
-              {section.products.map((product) => (
-                <ProductCard product={product} />
+              {section.products.map((product, i) => (
+                <ProductCard product={product} eager={si === 0 && i < 4} />
               ))}
             </div>
           ) : (

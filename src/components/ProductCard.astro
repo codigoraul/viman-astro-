@@ -4,9 +4,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 interface Props {
   product: WPProduct;
+  /** true para las tarjetas visibles al cargar (primera fila): se piden de inmediato */
+  eager?: boolean;
 }
 
-const { product } = Astro.props;
+const { product, eager = false } = Astro.props;
 
 const featuredImage = product.imagen_url?.full
   || product.imagen_url?.medium
@@ -29,8 +31,12 @@ const productExcerpt = product.descripcion_corta || product.short_description ||
       <img
         src={featuredImage}
         alt={altText}
+        width="600"
+        height="440"
         class="w-full h-full object-contain hover:scale-105 transition-transform duration-300"
-        loading="lazy"
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : 'auto'}
+        decoding="async"
       />
     </div>
 
