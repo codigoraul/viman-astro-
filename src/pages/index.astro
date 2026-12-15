@@ -73,7 +73,8 @@ for (const product of products) {
 const services = [
   {
     title: 'Maestranza',
-    image: base + "/images/servicios/maestranza.jpg",
+    image: base + "/images/servicios/estanque-maestranza-viman.webp",
+    alt: 'Estanque cilíndrico horizontal de acero con escalera y soportes, fabricado en la maestranza de VIMAN',
     description: 'Fabricamos estanques para distintas aplicaciones, tanto para camiones de combustibles o aljibes como para sistemas de vacío.',
     link: base + "/servicios/maestranza/"
   },
@@ -97,7 +98,8 @@ const services = [
   },
   {
     title: 'Servicios de Inspeccion',
-    image: base + "/images/servicios/servicio-de-Inspeccion.jpg",
+    image: base + "/images/servicios/camion-tanque-enap-inspeccion-viman.webp",
+    alt: 'Camión tanque ENAP de 18 m³ para transporte de combustible, con estanque inspeccionado en la maestranza de VIMAN',
     description: 'Inspección periódica de estanques de combustibles certificada por Norma PC-110 SEC con emisión de reportes técnicos.',
     link: base + "/servicios/servicio-tecnico/"
   }
@@ -128,7 +130,7 @@ const services = [
                 <div class="service-card__image-wrap">
                   <img
                     src={service.image}
-                    alt={service.title}
+                    alt={service.alt ?? service.title}
                     class="service-card__image"
                     loading="lazy"
                   />
@@ -151,7 +153,7 @@ const services = [
                 <div class="service-card__image-wrap">
                   <img
                     src={service.image}
-                    alt={service.title}
+                    alt={service.alt ?? service.title}
                     class="service-card__image"
                     loading="lazy"
                   />

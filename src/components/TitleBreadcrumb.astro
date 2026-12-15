@@ -3,17 +3,88 @@ export interface Props {
   title: string;
   subtitle?: string;
   backgroundImage?: string;
+  /** Encuadre vertical de la foto (object-position). Por defecto: center 80% */
+  imagePosition?: string;
 }
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const { title, subtitle, backgroundImage = base + "/images/title-bg-img.jpg" } = Astro.props;
+const { title, subtitle, backgroundImage = base + "/images/slider/slider-2.webp", imagePosition } = Astro.props;
 ---
 
-<section class="relative bg-cover bg-center bg-no-repeat py-20" style={`background-image: linear-gradient(rgba(30, 34, 40, 0.45), rgba(30, 34, 40, 0.45)), url('${backgroundImage}');`}>
+<!-- Banner de cabecera: foto clara + degradado lateral azul (como la portada). -->
+<section class="page-banner">
+  <img src={backgroundImage} alt="" class="page-banner-img" width="1800" height="891" fetchpriority="high" style={imagePosition ? `object-position: ${imagePosition};` : undefined} />
+  <div class="page-banner-overlay"></div>
   <div class="container mx-auto px-4 relative z-10">
-    <h1 class="text-3xl font-[600] text-[#D3D3D3] text-left mb-2">{title}</h1>
-    {subtitle && (
-      <p class="text-[#D3D3D3] text-[18px] font-normal text-left md:text-[18px]">{subtitle}</p>
-    )}
+    <h1 class="page-banner-title">{title}</h1>
+    {subtitle && <p class="page-banner-sub">{subtitle}</p>}
   </div>
 </section>
+
+<style>
+  .page-banner {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: 220px; /* mismo alto en todas las páginas internas */
+    background: #030a45;
+    padding: 1.5rem 0;
+  }
+  .page-banner-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 80%;
+  }
+  .page-banner-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      90deg,
+      rgba(3, 10, 69, 0.9) 0%,
+      rgba(3, 10, 69, 0.82) 28%,
+      rgba(3, 10, 69, 0.55) 50%,
+      rgba(3, 10, 69, 0.18) 72%,
+      rgba(3, 10, 69, 0) 100%
+    );
+  }
+  .page-banner .container {
+    width: 100%;
+  }
+  .page-banner-title {
+    font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0 0 0.6rem;
+    max-width: 640px;
+    text-shadow: 0 2px 20px rgba(3, 10, 69, 0.45);
+  }
+  .page-banner-sub {
+    font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.92);
+    margin: 0;
+    max-width: 640px;
+    text-shadow: 0 1px 12px rgba(3, 10, 69, 0.4);
+  }
+  @media (max-width: 768px) {
+    .page-banner {
+      min-height: 190px;
+      padding: 1.25rem 0;
+    }
+    .page-banner-overlay {
+      background: linear-gradient(
+        90deg,
+        rgba(3, 10, 69, 0.85) 0%,
+        rgba(3, 10, 69, 0.7) 60%,
+        rgba(3, 10, 69, 0.45) 100%
+      );
+    }
+  }
+</style>
